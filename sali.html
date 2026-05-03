@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALEX RIVERA | DIGITAL CREATOR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+        
+        :root {
+            --neon: #00ffea;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: radial-gradient(at center bottom, #1a0033 0%, #000000 70%);
+        }
+
+        .neon-text {
+            text-shadow: 
+                0 0 10px var(--neon),
+                0 0 20px var(--neon),
+                0 0 40px var(--neon);
+        }
+
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 0 60px -10px rgb(0 255 234);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+        }
+
+        .scanline {
+            position: relative;
+        }
+        
+        .scanline::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(transparent, rgba(0, 255, 234, 0.8), transparent);
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: -100%; }
+            100% { top: 300%; }
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-2xl flex items-center justify-center text-xl font-bold">AR</div>
+                <span class="text-2xl font-bold heading-font tracking-tighter">ALEX RIVERA</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-10 text-sm font-medium">
+                <a href="#home" onclick="smoothScrollTo('home')" class="hover:text-cyan-400">HOME</a>
+                <a href="#works" onclick="smoothScrollTo('works')" class="hover:text-cyan-400">WORKS</a>
+                <a href="#lab" onclick="smoothScrollTo('lab')" class="hover:text-cyan-400">LAB</a>
+                <a href="#about" onclick="smoothScrollTo('about')" class="hover:text-cyan-400">ABOUT</a>
+                <a href="#contact" onclick="smoothScrollTo('contact')" class="hover:text-cyan-400">CONTACT</a>
+            </div>
+            
+            <button onclick="toggleMobileMenu()" 
+                    class="md:hidden w-11 h-11 flex items-center justify-center border border-white/30 rounded-2xl">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="hidden fixed inset-0 bg-black/95 z-[100] flex items-center justify-center">
+        <div class="flex flex-col items-center gap-8 text-3xl">
+            <a href="#home" onclick="toggleMobileMenu()" class="hover:text-cyan-400">HOME</a>
+            <a href="#works" onclick="toggleMobileMenu()" class="hover:text-cyan-400">WORKS</a>
+            <a href="#lab" onclick="toggleMobileMenu()" class="hover:text-cyan-400">LAB</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="hover:text-cyan-400">ABOUT</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="hover:text-cyan-400">CONTACT</a>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section id="home" class="hero-bg min-h-screen flex items-center relative">
+        <canvas id="heroCanvas" class="absolute inset-0 z-0"></canvas>
+        
+        <div class="max-w-screen-2xl mx-auto px-8 relative z-10 pt-20">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-6 py-2.5 rounded-3xl border border-cyan-400/30 text-cyan-400 text-sm mb-6">
+                    <div class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
+                    AVAILABLE FOR FREELANCE 2026
+                </div>
+                
+                <h1 class="text-7xl md:text-8xl font-bold heading-font leading-none tracking-tighter neon-text">
+                    CRAFTING THE<br>FUTURE IN<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500">DIGITAL REALMS</span>
+                </h1>
+                
+                <p class="mt-8 text-xl text-gray-400 max-w-lg">
+                    Motion Designer • 3D Artist • Creative Technologist<br>
+                    Pushing the boundaries of interactive experiences
+                </p>
+                
+                <div class="mt-12 flex items-center gap-6">
+                    <button onclick="smoothScrollTo('works')" 
+                            class="px-10 py-6 bg-white text-black font-semibold rounded-3xl flex items-center gap-3 hover:scale-105 active:scale-95">
+                        <span>EXPLORE WORKS</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    
+                    <button onclick="smoothScrollTo('contact')" 
+                            class="px-10 py-6 border border-white/40 hover:border-white rounded-3xl font-medium">
+                        LET'S CONNECT
+                    </button>
+                </div>
+                
+                <div class="mt-20 flex gap-12 text-sm">
+                    <div>
+                        <div class="text-5xl font-bold text-cyan-400">42</div>
+                        <div class="text-gray-500">PROJECTS</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold text-purple-400">18</div>
+                        <div class="text-gray-500">CLIENTS</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold text-pink-400">9</div>
+                        <div class="text-gray-500">COUNTRIES</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center gap-2 text-xs tracking-widest">
+            <div class="w-px h-12 bg-gradient-to-b from-transparent via-white/50 to-transparent"></div>
+            SCROLL TO EXPLORE
+        </div>
+
+        <!-- Social icons -->
+        <div class="absolute bottom-10 right-10 flex flex-col gap-6 text-2xl">
+            <a href="#" class="hover:text-cyan-400"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-cyan-400"><i class="fa-brands fa-behance"></i></a>
+            <a href="#" class="hover:text-cyan-400"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+    </section>
+
+    <!-- WORKS SECTION -->
+    <section id="works" class="py-32 relative bg-gradient-to-b from-black to-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex justify-between items-end mb-16">
+                <div>
+                    <span class="text-cyan-400 text-sm tracking-[4px]">SELECTED</span>
+                    <h2 class="text-6xl heading-font font-bold tracking-tighter">WORKS</h2>
+                </div>
+                <a href="#" class="flex items-center gap-3 group">
+                    VIEW ALL PROJECTS 
+                    <span class="block w-12 h-px bg-white group-hover:w-20"></span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+                <!-- Projects populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- LAB / EXPERIMENTS -->
+    <section id="lab" class="py-32 bg-black border-t border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="text-center mb-20">
+                <span class="px-6 py-2 border border-purple-500/30 text-purple-400 rounded-full text-sm">EXPERIMENTAL DIVISION</span>
+                <h2 class="text-6xl heading-font font-bold mt-6">THE LAB</h2>
+                <p class="text-gray-400 mt-4 max-w-md mx-auto">Where code meets creativity. Real-time experiments using latest web technologies.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Experiment 1 -->
+                <div class="glass border border-white/10 rounded-3xl overflow-hidden group">
+                    <div class="h-80 bg-gradient-to-br from-purple-900 to-black relative flex items-center justify-center">
+                        <div id="miniCanvas1" class="w-full h-full"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">WEBGL</div>
+                                <div class="text-sm text-purple-300">Interactive Torus</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold">Neural Flux Visualizer</h3>
+                        <p class="text-gray-400 mt-3">Real-time particle system reacting to mouse and audio input using Three.js + Web Audio API.</p>
+                        <div class="mt-6 flex gap-2">
+                            <span class="text-xs px-4 py-2 bg-white/5 rounded-2xl">#threejs</span>
+                            <span class="text-xs px-4 py-2 bg-white/5 rounded-2xl">#webgl</span>
+                            <span class="text-xs px-4 py-2 bg-white/5 rounded-2xl">#audio</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiment 2 -->
+                <div class="glass border border-white/10 rounded-3xl overflow-hidden group">
+                    <div class="h-80 bg-black relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:40px_40px] opacity-10"></div>
+                        <div class="h-full flex items-center justify-center">
+                            <div class="scanline w-96 h-96 border border-cyan-400/30 rounded-full flex items-center justify-center">
+                                <div class="w-64 h-64 border border-purple-400/30 rounded-full animate-[spin_8s_linear_infinite]"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold">Fractal Memory Engine</h3>
+                        <p class="text-gray-400 mt-3">Procedural generative art with infinite zoom using WebGPU shaders.</p>
+                        <button onclick="alert('This would open a live demo in a real site!')" 
+                                class="mt-8 text-sm flex items-center gap-2 hover:gap-4">
+                            LAUNCH EXPERIMENT 
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-32 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-12 gap-16 items-center">
+            <div class="md:col-span-5">
+                <div class="sticky top-28">
+                    <img src="https://picsum.photos/id/1015/800/1000" 
+                         class="w-full aspect-[4/5] object-cover rounded-3xl" alt="Alex Rivera">
+                    <div class="mt-8 flex gap-8 text-sm">
+                        <div>Born 1998</div>
+                        <div>Based in Lisbon, Portugal</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-7">
+                <h2 class="text-6xl heading-font font-bold tracking-tighter leading-none">Hi, I'm Alex.<br>Creative Technologist.</h2>
+                
+                <div class="prose prose-invert mt-12 text-lg max-w-2xl">
+                    <p>With over 7 years fusing design, code, and motion, I create immersive digital experiences that live at the intersection of art and technology.</p>
+                    <p>Previously led creative direction at NEON Studio and contributed to award-winning campaigns for brands like Nike, Adobe, and Sony Music.</p>
+                </div>
+                
+                <div class="mt-16 grid grid-cols-3 gap-8">
+                    <div>
+                        <div class="text-cyan-400 text-6xl font-bold">2026</div>
+                        <div class="mt-2 text-sm uppercase tracking-widest">Current Year Focus</div>
+                        <div class="mt-6 text-gray-400">Spatial Computing &amp; AI Generative Systems</div>
+                    </div>
+                    <div>
+                        <div class="text-purple-400 text-6xl font-bold">∞</div>
+                        <div class="mt-2 text-sm uppercase tracking-widest">Philosophy</div>
+                        <div class="mt-6 text-gray-400">Technology should feel magical, not mechanical.</div>
+                    </div>
+                    <div>
+                        <div class="text-pink-400 text-6xl font-bold">4×</div>
+                        <div class="mt-2 text-sm uppercase tracking-widest">Awwwards</div>
+                        <div class="mt-6 text-gray-400">Site of the Day winner</div>
+                    </div>
+                </div>
+                
+                <div class="mt-20">
+                    <h3 class="text-xl mb-8 flex items-center gap-4">
+                        <span class="flex-1 h-px bg-white/10"></span>
+                        TOOLS &amp; TECHNOLOGIES
+                        <span class="flex-1 h-px bg-white/10"></span>
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-6 py-4 bg-white/5 hover:bg-white/10 rounded-3xl text-sm">Blender</span>
+                        <span class="px-6 py-4 bg-white/5 hover:bg-white/10 rounded-3xl text-sm">Cinema 4D</span>
+                        <span class="px-6 py-4 bg-white/5 hover:bg-white/10 rounded-3xl text-sm">Three.js</span>
+                        <span class="px-6 py-4 bg-white/5 hover:bg-white/10 rounded-3xl text-sm">WebGL</span>
+                        <span class="px-6 py-4 bg-white/5 hover:bg-white/10 rounded-3xl text-sm">GSAP</span>
+                        <span class="px-6 py-4 bg-white/5 hover:bg-white/10 rounded-3xl text-sm">TouchDesigner</span>
+                        <span class="px-6 py-4 bg-white/5 hover:bg-white/10 rounded-3xl text-sm">Unreal Engine 5</span>
+                        <span class="px-6 py-4 bg-white/5 hover:bg-white/10 rounded-3xl text-sm">p5.js</span>
+                        <span class="px-6 py-4 bg-white/5 hover:bg-white/10 rounded-3xl text-sm">AI/ML</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-32 bg-black relative">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid md:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="text-6xl heading-font font-bold tracking-tighter">Let's create<br>something<br>extraordinary.</h2>
+                    <p class="mt-8 text-gray-400 max-w-md">Currently accepting select commissions for 2026. Drop me a message.</p>
+                    
+                    <div class="mt-16 space-y-6">
+                        <a href="mailto:hello@alexrivera.studio" class="flex items-center gap-6 group">
+                            <div class="w-12 h-12 rounded-2xl border border-white/30 flex items-center justify-center text-2xl group-hover:border-cyan-400">✉️</div>
+                            <div>
+                                <div class="text-sm text-gray-400">EMAIL</div>
+                                <div class="text-xl">hello@alexrivera.studio</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="glass border border-white/10 rounded-3xl p-10">
+                    <form id="contactForm" class="space-y-8">
+                        <div>
+                            <label class="block text-sm mb-3 text-gray-400">YOUR NAME</label>
+                            <input type="text" id="name" 
+                                   class="w-full bg-transparent border-b border-white/30 focus:border-cyan-400 outline-none py-4 text-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-3 text-gray-400">PROJECT TYPE</label>
+                            <select id="projectType" 
+                                    class="w-full bg-transparent border-b border-white/30 focus:border-cyan-400 outline-none py-4 text-lg">
+                                <option value="">Select one...</option>
+                                <option value="3d">3D Experience</option>
+                                <option value="web">Interactive Website</option>
+                                <option value="motion">Motion Design</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-3 text-gray-400">MESSAGE</label>
+                            <textarea id="message" rows="6"
+                                      class="w-full bg-transparent border-b border-white/30 focus:border-cyan-400 outline-none resize-none"></textarea>
+                        </div>
+                        <button type="button" onclick="submitForm()" 
+                                class="w-full py-8 bg-gradient-to-r from-cyan-400 to-purple-600 text-black font-bold text-xl rounded-3xl hover:scale-105">
+                            SEND TRANSMISSION
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 py-20 border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8 text-center">
+            <div class="flex justify-center gap-8 text-3xl mb-12">
+                <i class="fa-brands fa-x-twitter hover:text-white cursor-pointer"></i>
+                <i class="fa-brands fa-instagram hover:text-white cursor-pointer"></i>
+                <i class="fa-brands fa-behance hover:text-white cursor-pointer"></i>
+            </div>
+            <p class="text-gray-500">© 2026 Alex Rivera. All realities reserved.</p>
+            <p class="text-xs text-gray-600 mt-8">Built with Tailwind + GSAP + Three.js in one file</p>
+        </div>
+    </footer>
+
+    <!-- PROJECT MODAL -->
+    <div id="projectModal" class="hidden fixed inset-0 bg-black/90 z-[200] flex items-center justify-center">
+        <div class="max-w-4xl w-full mx-4 glass rounded-3xl overflow-hidden">
+            <div class="flex justify-end p-6">
+                <button onclick="closeModal()" class="text-4xl leading-none hover:text-cyan-400">×</button>
+            </div>
+            <div id="modalContent" class="px-12 pb-12">
+                <!-- JS injected -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already loaded via CDN
+        
+        function smoothScrollTo(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Sample Projects Data
+        const projects = [
+            {
+                title: "NEON ECHO",
+                category: "Immersive Web Experience",
+                image: "https://picsum.photos/id/1016/800/600",
+                desc: "A cyberpunk-themed interactive music visualizer built with Three.js and Web Audio. Featured on Awwwards.",
+                year: "2025",
+                tech: ["Three.js", "GSAP", "WebGL"]
+            },
+            {
+                title: "VOID ARCHIVES",
+                category: "Generative Installation",
+                image: "https://picsum.photos/id/201/800/600",
+                desc: "Procedural 3D environment that evolves based on real-time climate data from 12 global cities.",
+                year: "2025",
+                tech: ["Blender", "Unreal", "TouchDesigner"]
+            },
+            {
+                title: "SYNAPSE",
+                category: "Brand Campaign",
+                image: "https://picsum.photos/id/237/800/600",
+                desc: "Motion design system and AR filter for Sony's new spatial audio headphones.",
+                year: "2024",
+                tech: ["Cinema 4D", "After Effects", "Spark AR"]
+            }
+        ];
+        
+        function createProjects() {
+            const container = document.getElementById('projectsGrid');
+            container.innerHTML = '';
+            
+            projects.forEach((project, index) => {
+                const card = document.createElement('div');
+                card.className = `project-card glass border border-white/10 rounded-3xl overflow-hidden cursor-pointer`;
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${project.image}" class="w-full h-64 object-cover" alt="${project.title}">
+                        <div class="absolute top-6 right-6 bg-black/70 text-xs px-4 py-2 rounded-2xl">${project.year}</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-cyan-400 text-sm">${project.category}</div>
+                        <h3 class="text-3xl heading-font font-bold mt-3">${project.title}</h3>
+                        <p class="mt-4 text-gray-400 line-clamp-3">${project.desc}</p>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            ${project.tech.map(t => `<span class="text-[10px] px-3 py-1 bg-white/10 rounded-xl">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                card.onclick = () => showProjectModal(project);
+                container.appendChild(card);
+            });
+        }
+        
+        function showProjectModal(project) {
+            const modal = document.getElementById('projectModal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <img src="${project.image}" class="w-full rounded-2xl" alt="${project.title}">
+                <div class="flex justify-between items-center mt-8">
+                    <h2 class="text-5xl heading-font font-bold">${project.title}</h2>
+                    <span class="text-cyan-400">${project.year}</span>
+                </div>
+                <div class="text-xl text-gray-400 mt-2">${project.category}</div>
+                <p class="mt-8 leading-relaxed text-gray-300">${project.desc}</p>
+                <div class="mt-12">
+                    <div class="uppercase text-xs tracking-widest mb-4">Technologies Used</div>
+                    <div class="flex gap-4">
+                        ${project.tech.map(t => `<div class="px-8 py-4 border border-white/20 rounded-3xl">${t}</div>`).join('')}
+                    </div>
+                </div>
+                <button onclick="closeModal()" 
+                        class="mt-16 w-full py-8 border border-white/30 hover:bg-white/5 text-lg font-medium rounded-3xl">
+                    CLOSE TRANSMISSION
+                </button>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'visible';
+        }
+        
+        // Simple Three.js Hero Background
+        function initHeroCanvas() {
+            const canvas = document.getElementById('heroCanvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            
+            // Create floating particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 800;
+            const posArray = new Float32Array(particlesCount * 3);
+            
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 15;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.015,
+                color: 0x00ffea,
+                transparent: true,
+                opacity: 0.6,
+                blending: THREE.AdditiveBlending
+            });
+            
+            const particleMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particleMesh);
+            
+            camera.position.z = 5;
+            
+            let mouseX = 0;
+            let mouseY = 0;
+            
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+            });
+            
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                particleMesh.rotation.y += 0.0003;
+                particleMesh.rotation.x = mouseY * 0.1;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Resize handler
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // Form submission simulation
+        function submitForm() {
+            const name = document.getElementById('name').value;
+            if (name.trim() === '') {
+                alert("Please enter your name.");
+                return;
+            }
+            alert(`Thank you, ${name}! Your transmission has been received. I'll get back to you within 48 hours.`);
+            document.getElementById('contactForm').reset();
+        }
+        
+        // GSAP Animations on scroll
+        function initAnimations() {
+            // Hero text animation
+            gsap.from(".hero-bg h1", {
+                y: 100,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power4.out"
+            });
+            
+            // Project cards stagger
+            gsap.from(".project-card", {
+                scrollTrigger: "#works",
+                y: 80,
+                opacity: 0,
+                stagger: 0.15,
+                duration: 0.8
+            });
+        }
+        
+        // Initialize everything
+        window.onload = function() {
+            createProjects();
+            initHeroCanvas();
+            initAnimations();
+            
+            // Keyboard escape for modal
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const modal = document.getElementById('projectModal');
+                    if (!modal.classList.contains('hidden')) closeModal();
+                }
+            });
+            
+            console.log("%cWebsite loaded successfully. Built as a single-file demo with modern web tech.", "color:#00ffea; font-family:monospace");
+        };
+    </script>
+</body>
+</html>
